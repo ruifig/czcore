@@ -254,7 +254,7 @@ class PolyChunkVector
 	 *
 	 * @param resetToSingleChunk
 	 *	If non-zero, after clearing the container, it deallocates all chunks and creates a single chunk with this value as it's capacity.
-	 *	This can be useful for e.g a game that clear the container every frame. E.g:
+	 *	This can be useful for e.g a game that clears the container every frame. E.g:
 	 *		- The game starts with some default chunk capacity
 	 *		- As objects are added, the container grows and allocated more chunks.
 	 *		- The next frame, the game resets the container with `clear(calcUsedCapacity())`, which
