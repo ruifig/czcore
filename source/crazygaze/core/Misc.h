@@ -41,7 +41,12 @@
 	{                                                                    \
 		using U = std::underlying_type_t<Enum>;                          \
 		return static_cast<U>(mask) != 0;                                \
+	}                                                                    \
+	constexpr bool has(Enum value, Enum flags) noexcept                  \
+	{                                                                    \
+		return any(value & flags);                                       \
 	}
+
 
 
 namespace cz
