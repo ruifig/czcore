@@ -495,7 +495,20 @@ template<typename T>
 requires std::is_floating_point_v<T>
 bool fromString(std::string_view str, T& dst)
 {
-	return std::from_chars(str.data(), str.data() + str.length(), dst).ec == std::errc();
+	T tmp;
+	const char* end = str.data() + str.size();
+	auto [ptr, ec] = std::from_chars(str.data(), end, tmp);
+
+	// If there is garbage after the number, we consider it an error
+	if (ec == std::errc() && ptr == end)
+	{
+		dst = tmp;
+		return true;
+	}
+	else
+	{
+		return false;
+	}
 }
 
 /**
@@ -540,7 +553,21 @@ bool fromString(std::string_view str, T& dst, int base = 0)
 			}
 		}
 
-		return std::from_chars(str.data(), str.data() + str.length(), dst, base).ec == std::errc();
+		T tmp;
+		const char* end = str.data() + str.size();
+		auto [ptr, ec] = std::from_chars(str.data(), end, tmp, base);
+
+		// If there is garbage after the number, we consider it an error
+		if (ec == std::errc() && ptr == end)
+		{
+			dst = tmp;
+			return true;
+		}
+		else
+		{
+			return false;
+		}
+
 	}
 }
 
@@ -556,8 +583,13 @@ inline bool fromString(std::string_view str, fs::path& dst)
 	return true;
 }
 
+/**
+ * Converts a number to a string.
+ * For floating point, the result is the shortest representation that converts back to exactly the same value with
+ * fromString, so no precision is lost
+ */
 template<typename T>
-	requires std::is_integral_v<T>
+	requires std::is_arithmetic_v<T>
 std::string toString(const T& val)
 {
 	return std::format("{}", val);
